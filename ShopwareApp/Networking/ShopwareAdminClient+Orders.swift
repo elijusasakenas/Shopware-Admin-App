@@ -19,7 +19,7 @@ extension ShopwareAdminClient {
             let attrs = entityAttributes(of: row)
             return OrderLineItem(
                 id: id,
-                label: attrs["label"] as? String ?? "Item",
+                label: attrs["label"] as? String ?? AppLocalization.string("Item"),
                 quantity: attrs["quantity"] as? Int ?? 0,
                 totalPrice: decimal(from: attrs["totalPrice"])
             )

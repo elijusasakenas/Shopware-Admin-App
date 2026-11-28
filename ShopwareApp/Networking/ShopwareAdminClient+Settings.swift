@@ -18,7 +18,7 @@ extension ShopwareAdminClient {
             let attrs = entityAttributes(of: row)
             return Promotion(
                 id: id,
-                name: translatedName(from: attrs) ?? attrs["name"] as? String ?? "Unnamed promotion",
+                name: translatedName(from: attrs) ?? attrs["name"] as? String ?? AppLocalization.string("Unnamed promotion"),
                 active: attrs["active"] as? Bool ?? false,
                 code: attrs["code"] as? String
             )
@@ -143,7 +143,7 @@ extension ShopwareAdminClient {
             return CustomerRegistration(
                 id: id,
                 name: "\(first) \(last)".trimmingCharacters(in: .whitespaces),
-                email: attrs["email"] as? String ?? "Unknown",
+                email: attrs["email"] as? String ?? AppLocalization.string("Unknown"),
                 createdAt: date(from: attrs["createdAt"] as? String),
                 guest: attrs["guest"] as? Bool ?? false
             )
@@ -160,7 +160,7 @@ extension ShopwareAdminClient {
             let attrs = entityAttributes(of: row)
             return LogEntry(
                 id: id,
-                message: attrs["message"] as? String ?? "No message",
+                message: attrs["message"] as? String ?? AppLocalization.string("No message"),
                 level: attrs["level"] as? Int ?? 200,
                 createdAt: date(from: attrs["createdAt"] as? String)
             )
@@ -178,7 +178,7 @@ extension ShopwareAdminClient {
 
     func fetchShopwareVersion() async throws -> String {
         let response = try await requestJSON(path: "/api/_info/version", method: "GET")
-        return response["version"] as? String ?? "Unknown"
+        return response["version"] as? String ?? ""
     }
 
     func fetchNewsletterRecipients() async throws -> [NewsletterRecipient] {
@@ -191,7 +191,7 @@ extension ShopwareAdminClient {
             let attrs = entityAttributes(of: row)
             return NewsletterRecipient(
                 id: id,
-                email: attrs["email"] as? String ?? "Unknown",
+                email: attrs["email"] as? String ?? AppLocalization.string("Unknown"),
                 status: attrs["status"] as? String ?? "notSet",
                 createdAt: date(from: attrs["createdAt"] as? String)
             )

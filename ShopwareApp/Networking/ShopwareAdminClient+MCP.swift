@@ -35,7 +35,7 @@ extension ShopwareAdminClient {
         do {
             let endpoint = try mcpEndpointURL()
             guard endpoint.scheme == "https" else {
-                return .failed("The AI assistant requires a Shopware connection secured with HTTPS.")
+                return .failed(AppLocalization.string("The AI assistant requires a Shopware connection secured with HTTPS."))
             }
             let accessToken = try await accessToken()
             var request = URLRequest(url: endpoint)
@@ -63,19 +63,19 @@ extension ShopwareAdminClient {
 
             if (200...299).contains(status) {
                 guard data.count <= 256_000 else {
-                    return .failed("The shop's MCP endpoint returned an unexpectedly large response.")
+                    return .failed(AppLocalization.string("The shop's MCP endpoint returned an unexpectedly large response."))
                 }
                 guard body.contains("\"jsonrpc\"") && body.contains("\"result\"") else {
-                    return .failed("The shop did not return a valid MCP initialize response.")
+                    return .failed(AppLocalization.string("The shop did not return a valid MCP initialize response."))
                 }
                 return .available
             }
 
             if status == 401 || status == 403 {
-                return .failed("The shop rejected MCP access (HTTP \(status)). Check the integration's Admin API privileges.")
+                return .failed(AppLocalization.string("The shop rejected MCP access (HTTP \(status)). Check the integration's Admin API privileges."))
             }
             if status != 404 {
-                return .failed("The shop's MCP endpoint returned HTTP \(status): \(body.prefix(300))")
+                return .failed(AppLocalization.string("The shop's MCP endpoint returned HTTP \(status): \(String(body.prefix(300)))"))
             }
 
             // A real "flag off" 404 is Symfony's routing error. Any other 404
@@ -83,11 +83,11 @@ extension ShopwareAdminClient {
             // misbehaves — surface it instead of blaming the feature flag.
             let isRouteMissing = body.contains("No route found") || body.contains("\"404\"")
             if !isRouteMissing {
-                return .failed("The shop's MCP endpoint returned 404: \(body.prefix(300))")
+                return .failed(AppLocalization.string("The shop's MCP endpoint returned 404: \(String(body.prefix(300)))"))
             }
 
-            let version = (try? await fetchShopwareVersion()) ?? "unknown"
-            if isVersion(version, olderThan: requiredVersion) {
+            let version = (try? await fetchShopwareVersion()) ?? ""
+            if !version.isEmpty, isVersion(version, olderThan: requiredVersion) {
                 return .unsupportedVersion(current: version, required: requiredVersion)
             }
             return .disabled

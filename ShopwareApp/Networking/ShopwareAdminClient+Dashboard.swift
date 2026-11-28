@@ -79,7 +79,7 @@ extension ShopwareAdminClient {
         return (response["data"] as? [[String: Any]] ?? []).compactMap { row in
             guard let id = row["id"] as? String else { return nil }
             let attrs = entityAttributes(of: row)
-            let name = translatedName(from: attrs) ?? attrs["name"] as? String ?? "Unnamed channel"
+            let name = translatedName(from: attrs) ?? attrs["name"] as? String ?? AppLocalization.string("Unnamed channel")
             let maintenance = attrs["maintenance"] as? Bool ?? false
             return SalesChannel(id: id, name: name, maintenance: maintenance)
         }
@@ -147,7 +147,7 @@ extension ShopwareAdminClient {
             let amount = ((bucket["amount_sum"] as? [String: Any])?["sum"] as? NSNumber)?.doubleValue ?? 0
             return LanguageStat(
                 id: languageID,
-                name: languageNames[languageID] ?? "Unknown language",
+                name: languageNames[languageID] ?? AppLocalization.string("Unknown language"),
                 count: count,
                 amount: amount
             )
@@ -193,7 +193,7 @@ extension ShopwareAdminClient {
         for row in (response["data"] as? [[String: Any]] ?? []) {
             guard let id = row["id"] as? String else { continue }
             let attrs = entityAttributes(of: row)
-            names[id] = attrs["name"] as? String ?? "Unknown language"
+            names[id] = attrs["name"] as? String ?? AppLocalization.string("Unknown language")
         }
         return names
     }

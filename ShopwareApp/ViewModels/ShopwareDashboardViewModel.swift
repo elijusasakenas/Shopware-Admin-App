@@ -78,7 +78,7 @@ final class ShopwareDashboardViewModel: ObservableObject {
                     id: "order-\(order.id)",
                     severity: 3,
                     title: AppLocalization.string("Order \(order.orderNumber) needs review"),
-                    meta: "\(order.amountTotal.formatted(.currency(code: order.currencyCode))) · \(StateLocalization.stateName(order.state))",
+                    meta: "\(order.amountTotal.formatted(.currency(code: order.currencyCode).locale(AppLocalization.locale))) · \(StateLocalization.stateName(order.state))",
                     action: AppLocalization.string("Review"),
                     destination: .order(order)
                 )
@@ -328,7 +328,7 @@ final class ShopwareDashboardViewModel: ObservableObject {
 
     /// Toggle maintenance for a sales channel and update the live channel list.
     func setMaintenance(channelID: String, enabled: Bool) async throws {
-        guard let client else { throw ShopwareAPIError.message("Not connected.") }
+        guard let client else { throw ShopwareAPIError.message(AppLocalization.string("Not connected.")) }
         try await client.setMaintenance(salesChannelID: channelID, enabled: enabled)
         if let index = salesChannels.firstIndex(where: { $0.id == channelID }) {
             salesChannels[index].maintenance = enabled

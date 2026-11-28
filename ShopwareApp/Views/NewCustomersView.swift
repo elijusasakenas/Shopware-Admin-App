@@ -6,6 +6,13 @@ struct NewCustomersView: View {
         case accounts = "ACCOUNTS"
         case guests = "GUESTS"
         var id: String { rawValue }
+        var title: String {
+            switch self {
+            case .all: return AppLocalization.string("ALL")
+            case .accounts: return AppLocalization.string("ACCOUNTS")
+            case .guests: return AppLocalization.string("GUESTS")
+            }
+        }
     }
 
     @ObservedObject var settings: ShopSettingsViewModel
@@ -74,7 +81,7 @@ struct NewCustomersView: View {
 
     private func summaryCell(_ value: Int, label: LocalizedStringKey) -> some View {
         VStack(spacing: 3) {
-            Text(value.formatted())
+            Text(value.formatted(.number.locale(AppLocalization.locale)))
                 .font(.title.weight(.semibold))
                 .foregroundStyle(Color.primaryText)
             Text(label).font(.caption).foregroundStyle(Color.secondaryText)
@@ -88,7 +95,7 @@ struct NewCustomersView: View {
                 Button {
                     filter = candidate
                 } label: {
-                        Text(AppLocalization.string(String.LocalizationValue(candidate.rawValue)))
+                        Text(candidate.title)
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(filter == candidate ? Color.inverseText : Color.secondaryText)
                         .padding(.horizontal, 12)

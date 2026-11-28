@@ -310,7 +310,10 @@ struct AIChatView: View {
                     )
             }
         case .toolActivity(let label, let failed):
-            Text((failed ? "FAILED · " : "WORKING · ") + label.uppercased())
+            Text(String(
+                format: AppLocalization.string(failed ? "FAILED · %@" : "WORKING · %@"),
+                label.uppercased()
+            ))
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(failed ? Color.primaryText : Color.secondaryText)
         case .error(let message):
@@ -360,7 +363,9 @@ private struct InlineApprovalCard: View {
                 Text("Approval required · Write")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.shopwareBlue)
-                Text(approval.actions.count == 1 ? approval.actions[0].localizedTitle : "\(approval.actions.count) shop changes")
+                Text(approval.actions.count == 1
+                    ? approval.actions[0].localizedTitle
+                    : AppLocalization.string("\(approval.actions.count) shop changes"))
                     .font(.title3.weight(.bold))
                     .foregroundStyle(Color.primaryText)
                 Divider()

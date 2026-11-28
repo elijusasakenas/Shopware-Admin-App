@@ -96,7 +96,7 @@ extension ShopwareAdminClient {
             ]
         ], languageID: languageID)
         guard let row = (response["data"] as? [[String: Any]])?.first else {
-            throw ShopwareAPIError.message("Product not found.")
+            throw ShopwareAPIError.message(AppLocalization.string("Product not found."))
         }
         let attrs = entityAttributes(of: row)
         let firstPrice = (attrs["price"] as? [[String: Any]])?.first
@@ -212,7 +212,7 @@ extension ShopwareAdminClient {
         do {
             _ = try await requestJSON(path: "/api/media", method: "POST", body: ["id": mediaID])
         } catch {
-            throw ShopwareAPIError.message("Couldn't create the media entry: \(error.shopwareDisplayMessage)")
+            throw ShopwareAPIError.message(AppLocalization.string("Couldn't create the media entry: \(error.shopwareDisplayMessage)"))
         }
 
         // 2. Upload the raw image bytes. Shopware treats any non-JSON
@@ -230,7 +230,7 @@ extension ShopwareAdminClient {
                 ]
             )
         } catch {
-            throw ShopwareAPIError.message("Couldn't upload the image: \(error.shopwareDisplayMessage)")
+            throw ShopwareAPIError.message(AppLocalization.string("Couldn't upload the image: \(error.shopwareDisplayMessage)"))
         }
 
         // 3. Create a product_media row linking the media to the product. This is
@@ -244,7 +244,7 @@ extension ShopwareAdminClient {
                 "position": position
             ])
         } catch {
-            throw ShopwareAPIError.message("Couldn't attach the image: \(error.shopwareDisplayMessage)")
+            throw ShopwareAPIError.message(AppLocalization.string("Couldn't attach the image: \(error.shopwareDisplayMessage)"))
         }
 
         // 4. Optionally make it the cover.

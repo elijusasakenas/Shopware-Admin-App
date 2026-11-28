@@ -40,7 +40,9 @@ struct FormField: View {
 
 struct SectionHeader: View {
     let title: LocalizedStringKey
-    var detail: String?
+    var detail: LocalizedStringKey?
+    /// Already-formatted detail (dates, names) shown as-is.
+    var verbatimDetail: String?
 
     var body: some View {
         HStack(alignment: .firstTextBaseline) {
@@ -49,7 +51,11 @@ struct SectionHeader: View {
                 .foregroundStyle(Color.primaryText)
             Spacer()
             if let detail {
-                Text(AppLocalization.string(String.LocalizationValue(detail)))
+                Text(detail)
+                    .font(.caption.weight(.semibold))
+                    .foregroundStyle(Color.shopwareBlue)
+            } else if let verbatimDetail {
+                Text(verbatim: verbatimDetail)
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(Color.shopwareBlue)
             }
@@ -131,7 +137,7 @@ struct StockStepper: View {
             .disabled(stock <= 0 || isBusy)
             .opacity(stock <= 0 ? 0.4 : 1)
 
-            Text(stock.formatted())
+            Text(stock.formatted(.number.locale(AppLocalization.locale)))
                 .font(.body.monospacedDigit().weight(.semibold))
                 .monospacedDigit()
                 .foregroundStyle(stock < 0 ? Color.red : Color.primaryText)
@@ -274,7 +280,7 @@ struct OrderList: View {
                                     .lineLimit(1)
                             }
                             Spacer()
-                            Text(order.amountTotal.formatted(.currency(code: order.currencyCode)))
+                            Text(order.amountTotal.formatted(.currency(code: order.currencyCode).locale(AppLocalization.locale)))
                                 .font(.subheadline.weight(.bold))
                                 .foregroundStyle(Color.primaryText)
                                 .lineLimit(1)

@@ -45,15 +45,15 @@ extension URLError {
 
         switch code {
         case .appTransportSecurityRequiresSecureConnection:
-            return "iOS blocked this connection because the shop is not using a valid HTTPS connection. Use an HTTPS Shopware URL with a trusted certificate.\(target)"
+            return AppLocalization.string("iOS blocked this connection because the shop is not using a valid HTTPS connection. Use an HTTPS Shopware URL with a trusted certificate.") + target
         case .secureConnectionFailed, .serverCertificateUntrusted, .serverCertificateHasBadDate, .serverCertificateHasUnknownRoot, .serverCertificateNotYetValid:
-            return "iOS could not trust the shop's SSL certificate. This often works in the simulator if the certificate is trusted on the Mac, but fails on a real iPhone. Install a valid public HTTPS certificate for the shop.\(target)"
+            return AppLocalization.string("iOS could not trust the shop's SSL certificate. This often works in the simulator if the certificate is trusted on the Mac, but fails on a real iPhone. Install a valid public HTTPS certificate for the shop.") + target
         case .cannotFindHost, .dnsLookupFailed:
-            return "The iPhone could not find this shop domain. Check the domain, DNS, VPN, and whether the phone is on the same network as the shop.\(target)"
+            return AppLocalization.string("The iPhone could not find this shop domain. Check the domain, DNS, VPN, and whether the phone is on the same network as the shop.") + target
         case .cannotConnectToHost, .networkConnectionLost, .timedOut:
-            return "The iPhone could not reach the shop server. If this is a local/dev shop, the phone must use the Mac's LAN IP or a public tunnel, not localhost. Also check firewall, VPN, and hosting/WAF rules.\(target)"
+            return AppLocalization.string("The iPhone could not reach the shop server. If this is a local/dev shop, the phone must use the Mac's LAN IP or a public tunnel, not localhost. Also check firewall, VPN, and hosting/WAF rules.") + target
         case .notConnectedToInternet:
-            return "The iPhone is not connected to the internet or iOS is blocking network access for this connection.\(target)"
+            return AppLocalization.string("The iPhone is not connected to the internet or iOS is blocking network access for this connection.") + target
         default:
             return "\(localizedDescription)\(target)"
         }

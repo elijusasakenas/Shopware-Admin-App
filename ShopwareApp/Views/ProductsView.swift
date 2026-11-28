@@ -236,7 +236,7 @@ struct ProductsView: View {
 
     private func productMeta(_ product: ProductSummary) -> String {
         let price = product.price?.formatted(
-            .currency(code: viewModel.currencyCode).precision(.fractionLength(2))
+            .currency(code: viewModel.currencyCode).locale(AppLocalization.locale).precision(.fractionLength(2))
         ) ?? "—"
         return "\(product.productNumber) · \(price)"
     }

@@ -208,7 +208,7 @@ struct AIAssistantSettingsCard: View {
                 .font(.subheadline)
                 .foregroundStyle(Color.secondaryText)
             Spacer()
-            Text(value.formatted())
+            Text(value.formatted(.number.locale(AppLocalization.locale)))
                 .font(.subheadline.weight(.semibold))
                 .foregroundStyle(Color.primaryText)
                 .monospacedDigit()

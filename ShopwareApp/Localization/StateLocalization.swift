@@ -36,7 +36,7 @@ enum StateLocalization {
     /// no entry (custom state), fall back to a humanized version of the key.
     private static func localized(prefix: String, key: String) -> String {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty else { return humanized("Unknown") }
+        guard !trimmed.isEmpty else { return AppLocalization.string("Unknown") }
 
         let lookupKey = "\(prefix).\(trimmed)"
         let resolved = AppLocalization.string(String.LocalizationValue(lookupKey), table: nil)

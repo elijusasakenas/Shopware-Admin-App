@@ -77,7 +77,7 @@ struct AIChatService: AIChatSending {
             let enabled: Bool?
         }
 
-        guard let baseURL = AIProxyConfig.baseURL else { return .failed("The AI service URL is not configured securely.") }
+        guard let baseURL = AIProxyConfig.baseURL else { return .failed(AppLocalization.string("The AI service URL is not configured securely.")) }
         var request = URLRequest(url: baseURL.appending(path: "/v1/config"))
         request.timeoutInterval = 15
         request.setValue("application/json", forHTTPHeaderField: "Accept")
@@ -86,7 +86,7 @@ struct AIChatService: AIChatSending {
             let status = (response as? HTTPURLResponse)?.statusCode ?? 0
             if (200...299).contains(status) {
                 guard let configuration = try? JSONDecoder().decode(Configuration.self, from: data) else {
-                    throw ShopwareAPIError.message("The AI service returned an invalid response.")
+                    throw ShopwareAPIError.message(AppLocalization.string("The AI service returned an invalid response."))
                 }
                 return configuration.enabled ? .enabled : .disabled
             }
@@ -106,7 +106,7 @@ struct AIChatService: AIChatSending {
                 throw ShopwareAPIError.message(errorMessage(from: healthData, status: healthStatus))
             }
             guard let health = try? JSONDecoder().decode(LegacyHealth.self, from: healthData) else {
-                throw ShopwareAPIError.message("The AI service returned an invalid response.")
+                throw ShopwareAPIError.message(AppLocalization.string("The AI service returned an invalid response."))
             }
             let enabled = health.enabled ?? health.ok
             return enabled ? .enabled : .disabled
@@ -124,7 +124,7 @@ struct AIChatService: AIChatSending {
         approvalToken: String? = nil
     ) async throws -> AIChatResponse {
         guard mcpURL.scheme == "https" else {
-            throw ShopwareAPIError.message("The Shopware MCP endpoint must use HTTPS.")
+            throw ShopwareAPIError.message(AppLocalization.string("The Shopware MCP endpoint must use HTTPS."))
         }
         if let credential {
             return try await sendDirect(
@@ -168,10 +168,10 @@ struct AIChatService: AIChatSending {
         }
 
         guard let entitlementJWS else {
-            throw ShopwareAPIError.message("A verified subscription is required to use the included AI service.")
+            throw ShopwareAPIError.message(AppLocalization.string("A verified subscription is required to use the included AI service."))
         }
         guard let baseURL = AIProxyConfig.baseURL else {
-            throw ShopwareAPIError.message("The AI service URL is not configured securely.")
+            throw ShopwareAPIError.message(AppLocalization.string("The AI service URL is not configured securely."))
         }
         let clientID = AIProxyConfig.clientID
         let body = try JSONEncoder().encode(Body(
@@ -481,7 +481,7 @@ struct AIChatService: AIChatSending {
 
     private func proxyRequest(path: String) throws -> URLRequest {
         guard let baseURL = AIProxyConfig.baseURL else {
-            throw ShopwareAPIError.message("The AI service URL is not configured securely.")
+            throw ShopwareAPIError.message(AppLocalization.string("The AI service URL is not configured securely."))
         }
         var request = URLRequest(url: baseURL.appending(path: path))
         request.httpMethod = "POST"
@@ -507,7 +507,7 @@ struct AIChatService: AIChatSending {
         do {
             return try JSONDecoder().decode(type, from: data)
         } catch {
-            throw ShopwareAPIError.message("The AI service returned an invalid response.")
+            throw ShopwareAPIError.message(AppLocalization.string("The AI service returned an invalid response."))
         }
     }
 
