@@ -1,0 +1,2 @@
+/* Permission prompts shown by iOS. Keep en, de and es in sync. */
+"NSLocalNetworkUsageDescription" = "Shopware App necesita acceso a la red local para conectarse a un servidor Shopware de desarrollo o alojado por ti en tu red wifi.";

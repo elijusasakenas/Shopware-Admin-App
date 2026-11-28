@@ -19,7 +19,6 @@
 "state.shipped" = "Versendet";
 "state.shipped_partially" = "Teilweise versendet";
 "state.unconfirmed" = "Unbestätigt";
-"\"Set the stock of the blue hoodie to 50\" — done." = "„Setze den Bestand des blauen Kapuzenpullovers auf 50“ – erledigt.";
 "%@ / month" = "%@ / Monat";
 "%@ is out of stock" = "%@ ist ausverkauft";
 "%@ is running low" = "%@ hat nur noch wenig Bestand";
@@ -293,6 +292,7 @@
 "TURNOVER" = "UMSATZ";
 "Take a look when you have a moment." = "Schau es dir an, wenn du einen Moment Zeit hast.";
 "Terms of Use" = "Nutzungsbedingungen";
+"Texts shown by iOS, such as the photo picker and copy menus, switch language the next time you open the app." = "Texte von iOS, etwa die Fotoauswahl und das Kopieren-Menü, wechseln die Sprache, wenn du die App das nächste Mal öffnest.";
 "The AI assistant is temporarily disabled. Please try again later." = "Der KI-Assistent ist vorübergehend deaktiviert. Bitte versuche es später erneut.";
 "The AI assistant is temporarily unavailable." = "Der KI-Assistent ist vorübergehend nicht verfügbar.";
 "The AI assistant needs Shopware %@ or newer. Your shop runs %@." = "Der KI-Assistent benötigt Shopware %@ oder neuer. Dein Shop läuft mit %@.";
@@ -366,6 +366,7 @@
 "You'll need to reconnect each shop to use the app again." = "Du musst jeden Shop erneut verbinden, um die App wieder zu nutzen.";
 "Your AI usage limit was reached. Please try again later." = "Dein KI-Nutzungslimit ist erreicht. Bitte versuche es später erneut.";
 "Your Shopware version supports the AI assistant, but the MCP server is off. Enable the MCP_SERVER feature flag on your shop, then try again." = "Deine Shopware-Version unterstützt den KI-Assistenten, aber der MCP-Server ist ausgeschaltet. Aktiviere das Feature-Flag MCP_SERVER in deinem Shop und versuche es erneut.";
+"\"Set the stock of the blue hoodie to 50\" — done." = "„Setze den Bestand des blauen Kapuzenpullovers auf 50“ – erledigt.";
 "https://your-shop.com" = "https://dein-shop.de";
 "iOS blocked this connection because the shop is not using a valid HTTPS connection. Use an HTTPS Shopware URL with a trusted certificate." = "iOS hat diese Verbindung blockiert, weil der Shop keine gültige HTTPS-Verbindung verwendet. Verwende eine HTTPS-URL für Shopware mit einem vertrauenswürdigen Zertifikat.";
 "iOS could not trust the shop's SSL certificate. This often works in the simulator if the certificate is trusted on the Mac, but fails on a real iPhone. Install a valid public HTTPS certificate for the shop." = "iOS vertraut dem SSL-Zertifikat des Shops nicht. Im Simulator funktioniert das oft, wenn dem Zertifikat auf dem Mac vertraut wird, auf einem echten iPhone aber nicht. Installiere ein gültiges, öffentliches HTTPS-Zertifikat für den Shop.";
