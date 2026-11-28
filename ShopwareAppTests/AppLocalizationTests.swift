@@ -65,6 +65,39 @@ final class LocalizationCompletenessTests: XCTestCase {
         }
     }
 
+    func testPermissionPromptsExistInEveryLanguage() throws {
+        func plist(_ language: String) throws -> [String: String] {
+            let url = try XCTUnwrap(
+                Bundle.main.url(forResource: "InfoPlist", withExtension: "strings", subdirectory: nil, localization: language),
+                "Missing InfoPlist.strings for \(language)"
+            )
+            return try XCTUnwrap(NSDictionary(contentsOf: url) as? [String: String])
+        }
+        let english = try plist("en")
+        XCTAssertNotNil(english["NSLocalNetworkUsageDescription"])
+        for language in ["de", "es"] {
+            let other = try plist(language)
+            XCTAssertEqual(Set(other.keys), Set(english.keys), "\(language) permission prompts differ")
+            for (key, value) in other {
+                XCTAssertNotEqual(value, english[key], "\(language): \(key) is still English")
+            }
+        }
+    }
+
+    func testChoosingALanguageAlsoSetsTheSystemLanguageForTheApp() {
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: "AppleLanguages")
+        defer {
+            if let previous { defaults.set(previous, forKey: "AppleLanguages") }
+            else { defaults.removeObject(forKey: "AppleLanguages") }
+        }
+        AppLanguage.applyToSystem("de")
+        XCTAssertEqual(defaults.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "")?["AppleLanguages"] as? [String]
+                       ?? defaults.stringArray(forKey: "AppleLanguages"), ["de"])
+        AppLanguage.applyToSystem("system")
+        XCTAssertNil(defaults.persistentDomain(forName: Bundle.main.bundleIdentifier ?? "")?["AppleLanguages"])
+    }
+
     func testRuntimeMessagesResolveInEveryLanguage() {
         let defaults = UserDefaults.standard
         let previousLanguage = defaults.object(forKey: "appLanguage")
@@ -86,5 +119,30 @@ final class LocalizationCompletenessTests: XCTestCase {
         XCTAssertEqual(AppLocalization.string("Not connected."), "No hay ninguna tienda conectada.")
         XCTAssertEqual(AppLocalization.string("\(3) shop changes"), "3 cambios en la tienda")
         XCTAssertEqual(AppLocalization.string("Pending"), "Pendiente")
+    }
+}
+
+@MainActor
+final class PriceInputTests: XCTestCase {
+    func testParsesPricesInAnyCommonNotation() {
+        XCTAssertEqual(ProductEditView.parsePrice("10.99"), Decimal(string: "10.99"))
+        XCTAssertEqual(ProductEditView.parsePrice("10,99"), Decimal(string: "10.99"))
+        XCTAssertEqual(ProductEditView.parsePrice("1.234,50"), Decimal(string: "1234.50"))
+        XCTAssertEqual(ProductEditView.parsePrice("1,234.50"), Decimal(string: "1234.50"))
+        XCTAssertEqual(ProductEditView.parsePrice(" 7 "), Decimal(7))
+        XCTAssertNil(ProductEditView.parsePrice(""))
+        XCTAssertNil(ProductEditView.parsePrice("1.2.3"))
+    }
+
+    func testPriceUsesTheAppLanguageDecimalSeparator() {
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: "appLanguage")
+        defer {
+            if let previous { defaults.set(previous, forKey: "appLanguage") } else { defaults.removeObject(forKey: "appLanguage") }
+        }
+        defaults.set("de", forKey: "appLanguage")
+        XCTAssertEqual(ProductEditView.priceString(Decimal(string: "1234.5")!), "1234,50")
+        defaults.set("en", forKey: "appLanguage")
+        XCTAssertEqual(ProductEditView.priceString(Decimal(string: "1234.5")!), "1234.50")
     }
 }

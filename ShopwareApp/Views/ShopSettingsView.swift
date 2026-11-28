@@ -5,6 +5,7 @@ struct ShopSettingsView: View {
     @ObservedObject var session: ShopwareDashboardViewModel
     @ObservedObject var settings: ShopSettingsViewModel
     @AppStorage(AppLanguage.storageKey) private var appLanguageCode = AppLanguage.system.rawValue
+    @State private var showLanguageRestartHint = false
     @AppStorage(AppAppearance.storageKey) private var appearance = AppAppearance.system.rawValue
 
     @State private var promotions: [Promotion] = []
@@ -105,9 +106,17 @@ struct ShopSettingsView: View {
                 .tint(Color.shopwareBlue)
             }
             .frame(minHeight: 48)
-            .overlay(alignment: .bottom) {
-                Rectangle().fill(Color.border.opacity(0.55)).frame(height: 1)
+            .onValueChange(of: appLanguageCode) { code in
+                AppLanguage.applyToSystem(code)
+                showLanguageRestartHint = true
             }
+            if showLanguageRestartHint {
+                Text("Texts shown by iOS, such as the photo picker and copy menus, switch language the next time you open the app.")
+                    .font(.caption)
+                    .foregroundStyle(Color.secondaryText)
+                    .padding(.bottom, 10)
+            }
+            Rectangle().fill(Color.border.opacity(0.55)).frame(height: 1)
         }
         .shopwareCard()
     }

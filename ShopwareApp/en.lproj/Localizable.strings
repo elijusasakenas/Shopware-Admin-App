@@ -19,7 +19,6 @@
 "state.shipped" = "Shipped";
 "state.shipped_partially" = "Partially shipped";
 "state.unconfirmed" = "Unconfirmed";
-"\"Set the stock of the blue hoodie to 50\" — done." = "\"Set the stock of the blue hoodie to 50\" — done.";
 "%@ / month" = "%@ / month";
 "%@ is out of stock" = "%@ is out of stock";
 "%@ is running low" = "%@ is running low";
@@ -293,6 +292,7 @@
 "TURNOVER" = "TURNOVER";
 "Take a look when you have a moment." = "Take a look when you have a moment.";
 "Terms of Use" = "Terms of Use";
+"Texts shown by iOS, such as the photo picker and copy menus, switch language the next time you open the app." = "Texts shown by iOS, such as the photo picker and copy menus, switch language the next time you open the app.";
 "The AI assistant is temporarily disabled. Please try again later." = "The AI assistant is temporarily disabled. Please try again later.";
 "The AI assistant is temporarily unavailable." = "The AI assistant is temporarily unavailable.";
 "The AI assistant needs Shopware %@ or newer. Your shop runs %@." = "The AI assistant needs Shopware %@ or newer. Your shop runs %@.";
@@ -366,6 +366,7 @@
 "You'll need to reconnect each shop to use the app again." = "You'll need to reconnect each shop to use the app again.";
 "Your AI usage limit was reached. Please try again later." = "Your AI usage limit was reached. Please try again later.";
 "Your Shopware version supports the AI assistant, but the MCP server is off. Enable the MCP_SERVER feature flag on your shop, then try again." = "Your Shopware version supports the AI assistant, but the MCP server is off. Enable the MCP_SERVER feature flag on your shop, then try again.";
+"\"Set the stock of the blue hoodie to 50\" — done." = "\"Set the stock of the blue hoodie to 50\" — done.";
 "https://your-shop.com" = "https://your-shop.com";
 "iOS blocked this connection because the shop is not using a valid HTTPS connection. Use an HTTPS Shopware URL with a trusted certificate." = "iOS blocked this connection because the shop is not using a valid HTTPS connection. Use an HTTPS Shopware URL with a trusted certificate.";
 "iOS could not trust the shop's SSL certificate. This often works in the simulator if the certificate is trusted on the Mac, but fails on a real iPhone. Install a valid public HTTPS certificate for the shop." = "iOS could not trust the shop's SSL certificate. This often works in the simulator if the certificate is trusted on the Mac, but fails on a real iPhone. Install a valid public HTTPS certificate for the shop.";

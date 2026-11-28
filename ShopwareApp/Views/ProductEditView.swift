@@ -59,6 +59,8 @@ struct ProductEditView: View {
             ToolbarItem(placement: .principal) {
                 Text("EDIT PRODUCT")
                     .font(.headline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
                     .foregroundStyle(Color.primaryText)
             }
             ToolbarItem(placement: .confirmationAction) {
@@ -95,7 +97,7 @@ struct ProductEditView: View {
                         HStack(spacing: 0) {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text("Gross · \(currencyCode)").font(.caption).foregroundStyle(Color.secondaryText)
-                                TextField("0.00", text: $priceText)
+                                TextField(Self.priceString(0), text: $priceText)
                                     .font(.title3.weight(.semibold))
                                     .textFieldStyle(.plain)
                                     .decimalKeyboard()
@@ -168,7 +170,7 @@ struct ProductEditView: View {
 
     private var isDirty: Bool {
         guard let detail else { return false }
-        let typedGross = Decimal(string: priceText.replacingOccurrences(of: ",", with: "."))
+        let typedGross = Self.parsePrice(priceText)
         return name != loadedName ||
             stock != detail.stock ||
             active != detail.active ||
@@ -176,12 +178,36 @@ struct ProductEditView: View {
     }
 
     /// Live net, computed from the gross the user is typing and the tax rate.
+    /// Price in the app language's number format without thousands separators
+    /// ("10,99" in German and Spanish, "10.99" in English).
+    static func priceString(_ value: Decimal) -> String {
+        value.formatted(
+            .number.precision(.fractionLength(2)).grouping(.never).locale(AppLocalization.locale)
+        )
+    }
+
+    /// Reads a typed price in any common notation: "10.99", "10,99",
+    /// "1.234,50" or "1,234.50". The last separator is the decimal one.
+    static func parsePrice(_ text: String) -> Decimal? {
+        var value = text.trimmingCharacters(in: .whitespaces).replacingOccurrences(of: " ", with: "")
+        guard !value.isEmpty else { return nil }
+        let lastComma = value.lastIndex(of: ",")
+        let lastDot = value.lastIndex(of: ".")
+        if let lastComma, let lastDot {
+            let decimalIsComma = lastComma > lastDot
+            value = value.replacingOccurrences(of: decimalIsComma ? "." : ",", with: "")
+        }
+        value = value.replacingOccurrences(of: ",", with: ".")
+        guard value.filter({ $0 == "." }).count <= 1 else { return nil }
+        return Decimal(string: value, locale: Locale(identifier: "en_US_POSIX"))
+    }
+
     private var netDisplay: String {
-        guard let gross = Decimal(string: priceText.replacingOccurrences(of: ",", with: ".")) else {
+        guard let gross = Self.parsePrice(priceText) else {
             return "—"
         }
         let net = netFromGross(gross, taxRate: detail?.taxRate)
-        return net.formatted(.number.precision(.fractionLength(2)))
+        return Self.priceString(net)
     }
 
     @ViewBuilder
@@ -244,7 +270,7 @@ struct ProductEditView: View {
             active = d.active
             coverID = d.coverID
             if let gross = d.grossPrice {
-                priceText = NSDecimalNumber(decimal: gross).stringValue
+                priceText = Self.priceString(gross)
             }
             images = try await viewModel.productImages(productID: productID)
         } catch {
@@ -331,7 +357,7 @@ struct ProductEditView: View {
             let newStock = stock != detail.stock ? stock : nil
 
             var newGross: Decimal?
-            let typedGross = Decimal(string: priceText.replacingOccurrences(of: ",", with: "."))
+            let typedGross = Self.parsePrice(priceText)
             if let typedGross, typedGross != detail.grossPrice {
                 newGross = typedGross
             }

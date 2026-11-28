@@ -9,6 +9,10 @@ import SwiftUI
 
 @main
 struct ShopwareAppApp: App {
+    init() {
+        AppLanguage.syncSystemLanguageAtLaunch()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
