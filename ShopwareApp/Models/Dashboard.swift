@@ -52,7 +52,13 @@ enum TrendMetric: String, CaseIterable, Identifiable {
     case basket
 
     var id: String { rawValue }
-    var label: String { rawValue.uppercased() }
+    var label: String {
+        switch self {
+        case .orders: return AppLocalization.string("ORDERS")
+        case .turnover: return AppLocalization.string("TURNOVER")
+        case .basket: return AppLocalization.string("BASKET")
+        }
+    }
 }
 
 struct AttentionItem: Identifiable {

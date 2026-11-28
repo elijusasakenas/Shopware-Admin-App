@@ -80,7 +80,7 @@ struct DashboardView: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.secondaryText)
                 .padding(.bottom, 10)
-            channelRow(id: nil, name: "All sales channels", share: viewModel.channelShareLabel(for: nil))
+            channelRow(id: nil, name: AppLocalization.string("All sales channels"), share: viewModel.channelShareLabel(for: nil))
             ForEach(viewModel.salesChannels) { channel in
                 channelRow(
                     id: channel.id,
@@ -150,7 +150,7 @@ struct DashboardView: View {
                 }
                 HStack(alignment: .bottom, spacing: 12) {
                     Text(viewModel.metrics?.todayRevenue.formatted(
-                        .currency(code: currency).precision(.fractionLength(2))
+                        .currency(code: currency).locale(AppLocalization.locale).precision(.fractionLength(2))
                     ) ?? "—")
                         .font(.system(size: 44, weight: .semibold, design: .rounded))
                         .minimumScaleFactor(0.7)
@@ -163,11 +163,11 @@ struct DashboardView: View {
                 }
                 Divider()
                 HStack(spacing: 0) {
-                    satellite("Orders", value: viewModel.metrics?.orderCountToday.formatted() ?? "—")
+                    satellite("Orders", value: viewModel.metrics?.orderCountToday.formatted(.number.locale(AppLocalization.locale)) ?? "—")
                     divider
                     satellite("Avg. basket", value: averageBasket)
                     divider
-                    satellite("Customers", value: viewModel.metrics?.customerCount.formatted() ?? "—")
+                    satellite("Customers", value: viewModel.metrics?.customerCount.formatted(.number.locale(AppLocalization.locale)) ?? "—")
                 }
             }
         }
@@ -175,7 +175,7 @@ struct DashboardView: View {
 
     private var comparisonText: String {
         guard let change = TrendComparison.dayOverDayPercent(buckets: viewModel.revenueBuckets) else {
-            return "LIVE"
+            return AppLocalization.string("LIVE")
         }
         return "\(String(format: "%+.0f", change))% \(AppLocalization.string("VS. YDAY"))"
     }
@@ -188,7 +188,7 @@ struct DashboardView: View {
     private var averageBasket: String {
         guard let metrics = viewModel.metrics, metrics.orderCountToday > 0 else { return "—" }
         let average = metrics.todayRevenue / Decimal(metrics.orderCountToday)
-        return average.formatted(.currency(code: currency).precision(.fractionLength(2)))
+        return average.formatted(.currency(code: currency).locale(AppLocalization.locale).precision(.fractionLength(2)))
     }
 
     private func satellite(_ title: LocalizedStringKey, value: String) -> some View {
@@ -214,7 +214,7 @@ struct DashboardView: View {
                 Text("Things to review")
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(Color.primaryText)
-                Text(viewModel.attentionItems.count.formatted())
+                Text(viewModel.attentionItems.count.formatted(.number.locale(AppLocalization.locale)))
                     .font(.caption.weight(.bold))
                     .foregroundStyle(Color.shopwareBlue)
                     .padding(.horizontal, 8)
@@ -320,7 +320,7 @@ struct DashboardView: View {
 
     private func attentionActionLabel(_ label: String) -> some View {
         HStack(spacing: 6) {
-            Text(AppLocalization.string(String.LocalizationValue(label)))
+            Text(label)
             Image(systemName: "chevron.right")
                 .font(.system(size: 10, weight: .semibold))
         }
@@ -334,7 +334,7 @@ struct DashboardView: View {
 
     private var trendSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            SectionHeader(title: "Trend", detail: viewModel.trendRange.subtitle.uppercased())
+            SectionHeader(title: "Trend", verbatimDetail: viewModel.trendRange.subtitle.uppercased())
             metricControl
             rangeControl
             BlueprintFrame(padding: 14) {
@@ -466,8 +466,8 @@ struct DashboardView: View {
 
     private func formatTrend(_ value: Double) -> String {
         viewModel.trendMetric == .orders
-            ? Int(value).formatted()
-            : value.formatted(.currency(code: currency).precision(.fractionLength(0)))
+            ? Int(value).formatted(.number.locale(AppLocalization.locale))
+            : value.formatted(.currency(code: currency).locale(AppLocalization.locale).precision(.fractionLength(0)))
     }
 
     private var ordersSection: some View {
@@ -514,7 +514,7 @@ struct DashboardView: View {
                                 .font(.subheadline.weight(.semibold))
                                 .foregroundStyle(Color.primaryText)
                                 .lineLimit(1)
-                            Text(product.productNumber.isEmpty ? "PRODUCT" : product.productNumber)
+                            Text(product.productNumber.isEmpty ? AppLocalization.string("PRODUCT") : product.productNumber)
                                 .font(.caption)
                                 .foregroundStyle(Color.secondaryText)
                         }
@@ -540,12 +540,12 @@ struct DashboardView: View {
                 .foregroundStyle(Color.primaryText)
                 .padding(.bottom, 10)
             Divider()
-            alsoRow("Sales by language", value: "\(viewModel.languageStats.count) MARKETS", destination: .languages)
-            alsoRow("Promotions", value: "MANAGE", destination: .promotions)
+            alsoRow("Sales by language", value: AppLocalization.string("\(viewModel.languageStats.count) MARKETS"), destination: .languages)
+            alsoRow("Promotions", value: AppLocalization.string("MANAGE"), destination: .promotions)
             if viewModel.isShopwarePaymentsActive {
-                alsoRow("Payment methods", value: "MANAGE", destination: .paymentMethods)
+                alsoRow("Payment methods", value: AppLocalization.string("MANAGE"), destination: .paymentMethods)
             }
-            alsoRow("Newsletter signups", value: "VIEW", destination: .newsletter)
+            alsoRow("Newsletter signups", value: AppLocalization.string("VIEW"), destination: .newsletter)
             alsoRow(
                 "Shop status & log",
                 value: viewModel.shopStatusLabel,

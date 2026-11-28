@@ -229,9 +229,25 @@ final class AIChatViewModel: ObservableObject {
         }
     }
 
-    /// "product-search" → "product search" for the activity chip.
+    /// Localized area for the activity chip ("product-search" → "Products").
+    /// Shopware's MCP tool names are English identifiers, so they are mapped
+    /// to an area in the app's language instead of being shown raw.
     static func displayName(forTool name: String) -> String {
-        name.replacingOccurrences(of: "-", with: " ")
-            .replacingOccurrences(of: "_", with: " ")
+        let words = Set(name.lowercased()
+            .split(whereSeparator: { !$0.isLetter && !$0.isNumber })
+            .map(String.init))
+        func has(_ candidates: String...) -> Bool { candidates.contains { words.contains($0) } }
+
+        if has("product", "products", "stock", "inventory") { return AppLocalization.string("Products") }
+        if has("order", "orders", "transaction", "delivery") { return AppLocalization.string("Orders") }
+        if has("promotion", "promotions", "discount") { return AppLocalization.string("Promotions") }
+        if has("customer", "customers") { return AppLocalization.string("Customers") }
+        if has("media", "image", "images") { return AppLocalization.string("Media") }
+        if has("maintenance") { return AppLocalization.string("Maintenance mode") }
+        if has("channel", "channels") { return AppLocalization.string("Sales channels") }
+        if has("setting", "settings", "config", "configure", "configuration", "system") {
+            return AppLocalization.string("Settings")
+        }
+        return AppLocalization.string("Shop data")
     }
 }

@@ -62,7 +62,7 @@ final class ShopwareAdminClient {
             let stateAttributes = includedByID[stateID ?? ""]?["attributes"] as? [String: Any]
             return LatestOrder(
                 id: id,
-                orderNumber: attributes["orderNumber"] as? String ?? "Unknown",
+                orderNumber: attributes["orderNumber"] as? String ?? "—",
                 amountTotal: decimal(from: attributes["amountTotal"]),
                 orderDateTime: date(from: attributes["orderDateTime"] as? String),
                 currencyCode: (attributes["currency"] as? [String: Any])?["isoCode"] as? String ?? currencyAttributes?["isoCode"] as? String ?? "EUR",
@@ -237,7 +237,7 @@ final class ShopwareAdminClient {
         let json = try parseJSONResponse(data: data, status: status)
 
         guard let value = json["access_token"] as? String else {
-            throw ShopwareAPIError.message("Shopware did not return an access token.")
+            throw ShopwareAPIError.message(AppLocalization.string("Shopware did not return an access token."))
         }
 
         let expiresIn = json["expires_in"] as? TimeInterval ?? 600

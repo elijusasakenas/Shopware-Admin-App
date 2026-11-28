@@ -13,11 +13,12 @@ func errorMessage(from payload: Any, status: Int) -> String {
     guard let json = payload as? [String: Any],
           let errors = json["errors"] as? [[String: Any]],
           let first = errors.first else {
-        return "Shopware request failed with status \(status)."
+        return AppLocalization.string("Shopware request failed with status \(status).")
     }
-    let message = first["detail"] as? String ?? first["title"] as? String ?? "Shopware request failed with status \(status)."
+    let message = first["detail"] as? String ?? first["title"] as? String
+        ?? AppLocalization.string("Shopware request failed with status \(status).")
     if message.localizedCaseInsensitiveContains("Client authentication failed") {
-        return "Client authentication failed. Use the exact Access key ID and Secret access key from the same saved Shopware integration. If you created a new integration or regenerated the secret, copy the new pair again."
+        return AppLocalization.string("Client authentication failed. Use the exact Access key ID and Secret access key from the same saved Shopware integration. If you created a new integration or regenerated the secret, copy the new pair again.")
     }
     return message
 }

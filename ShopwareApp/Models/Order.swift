@@ -17,7 +17,7 @@ struct LatestOrder: Identifiable, Equatable, Hashable {
     var state: String
 
     var displayDate: String {
-        guard let orderDateTime else { return "No date" }
+        guard let orderDateTime else { return AppLocalization.string("No date") }
         return orderDateTime.formatted(
             Date.FormatStyle(date: .abbreviated, time: .shortened)
                 .locale(AppLocalization.locale)

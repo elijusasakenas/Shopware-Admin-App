@@ -53,10 +53,10 @@ struct NewsletterRecipient: Identifiable {
 
     var statusLabel: String {
         switch status {
-        case "optIn":  return "Confirmed"
-        case "direct": return "Registered"
-        case "optOut": return "Unsubscribed"
-        default:       return "Pending"
+        case "optIn":  return AppLocalization.string("Confirmed")
+        case "direct": return AppLocalization.string("Registered")
+        case "optOut": return AppLocalization.string("Unsubscribed")
+        default:       return AppLocalization.string("Pending")
         }
     }
 }
@@ -76,12 +76,12 @@ struct LogEntry: Identifiable {
 
     var levelLabel: String {
         switch level {
-        case 500...: return "Critical"
-        case 400...: return "Error"
-        case 300...: return "Warning"
-        case 250...: return "Notice"
-        case 200...: return "Info"
-        default:     return "Debug"
+        case 500...: return AppLocalization.string("Critical")
+        case 400...: return AppLocalization.string("Error")
+        case 300...: return AppLocalization.string("Warning")
+        case 250...: return AppLocalization.string("Notice")
+        case 200...: return AppLocalization.string("Info")
+        default:     return AppLocalization.string("Debug")
         }
     }
 

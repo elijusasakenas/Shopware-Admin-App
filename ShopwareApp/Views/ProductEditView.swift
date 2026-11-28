@@ -111,7 +111,7 @@ struct ProductEditView: View {
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .padding(.leading, 12)
                         }
-                        Text("NET DERIVED FROM GROSS AT \(detail?.taxRate?.formatted() ?? "0")% TAX")
+                        Text("NET DERIVED FROM GROSS AT \(detail?.taxRate?.formatted(.number.locale(AppLocalization.locale)) ?? "0")% TAX")
                             .font(.caption2)
                             .foregroundStyle(Color.secondaryText)
                     }

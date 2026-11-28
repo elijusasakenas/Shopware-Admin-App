@@ -97,9 +97,9 @@ struct IndustryTrendChart: View {
     private func axisLabel(_ value: Double) -> String {
         switch metric {
         case .orders:
-            return Int(value).formatted()
+            return Int(value).formatted(.number.locale(AppLocalization.locale))
         case .turnover, .basket:
-            return value.formatted(.currency(code: currency).precision(.fractionLength(0)))
+            return value.formatted(.currency(code: currency).locale(AppLocalization.locale).precision(.fractionLength(0)))
         }
     }
 }

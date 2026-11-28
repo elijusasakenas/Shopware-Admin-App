@@ -348,7 +348,7 @@ struct LanguageStatsView: View {
                                 .font(.caption)
                                 .foregroundStyle(Color.secondaryText)
                             Text(stat.amount.formatted(
-                                .currency(code: session.metrics?.currencyCode ?? "EUR")
+                                .currency(code: session.metrics?.currencyCode ?? "EUR").locale(AppLocalization.locale)
                                     .precision(.fractionLength(0))
                             ))
                             .font(.subheadline.weight(.semibold))

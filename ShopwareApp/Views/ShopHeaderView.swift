@@ -73,7 +73,7 @@ struct ShopHeaderView: View {
     }
 
     private var statusLine: String {
-        let version = viewModel.versionString.isEmpty ? "Administration" : viewModel.versionString
+        let version = viewModel.versionString.isEmpty ? AppLocalization.string("Administration") : viewModel.versionString
         return "\(viewModel.connection?.displayName ?? "Shopware") · \(version)"
     }
 

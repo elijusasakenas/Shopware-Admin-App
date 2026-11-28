@@ -135,8 +135,7 @@ struct ShopSettingsView: View {
             } label: {
                 manageRow(
                     "New customer registrations",
-                    value: recentCustomerLabel,
-                    localizeValue: false
+                    value: recentCustomerLabel
                 )
             }
             .buttonStyle(.plain)
@@ -145,8 +144,7 @@ struct ShopSettingsView: View {
             } label: {
                 manageRow(
                     "Shop status & log",
-                    value: session.shopStatusLabel,
-                    localizeValue: false
+                    value: session.shopStatusLabel
                 )
             }
             .buttonStyle(.plain)
@@ -155,8 +153,7 @@ struct ShopSettingsView: View {
             } label: {
                 manageRow(
                     "Switch shop",
-                    value: session.connection?.displayName ?? "—",
-                    localizeValue: false
+                    value: session.connection?.displayName ?? "—"
                 )
             }
             .buttonStyle(.plain)
@@ -184,7 +181,6 @@ struct ShopSettingsView: View {
     private func manageRow(
         _ title: LocalizedStringKey,
         value: String,
-        localizeValue: Bool = true,
         isLast: Bool = false
     ) -> some View {
         HStack {
@@ -192,13 +188,7 @@ struct ShopSettingsView: View {
                 .font(.body)
                 .foregroundStyle(Color.primaryText)
             Spacer()
-            Group {
-                if localizeValue {
-                    Text(AppLocalization.string(String.LocalizationValue(value)))
-                } else {
-                    Text(value)
-                }
-            }
+            Text(value)
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Color.secondaryText)
             Image(systemName: "chevron.right")
@@ -294,7 +284,7 @@ struct ShopSettingsView: View {
                             .font(.caption)
                             .foregroundStyle(Color.secondaryText)
                         Text(stat.amount.formatted(
-                            .currency(code: session.metrics?.currencyCode ?? "EUR")
+                            .currency(code: session.metrics?.currencyCode ?? "EUR").locale(AppLocalization.locale)
                                 .precision(.fractionLength(0))
                         ))
                         .font(.subheadline.weight(.semibold))

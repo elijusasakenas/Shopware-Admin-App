@@ -52,7 +52,7 @@ final class AIChatViewModelTests: XCTestCase {
         XCTAssertEqual(service.sendCount, 1)
         XCTAssertFalse(viewModel.canSend)
         XCTAssertEqual(viewModel.pendingApproval?.token, "approval-token")
-        XCTAssertTrue(viewModel.entries.map(\.kind).contains(.toolActivity(label: "product update", failed: false)))
+        XCTAssertTrue(viewModel.entries.map(\.kind).contains(.toolActivity(label: AppLocalization.string("Products"), failed: false)))
 
         viewModel.approvePendingChange()
         await waitUntil("the approved retry finishes") { !viewModel.isThinking }
@@ -148,7 +148,7 @@ final class AIChatViewModelTests: XCTestCase {
             viewModel.entries.map(\.kind),
             [
                 .user("Find mugs"),
-                .toolActivity(label: "product search", failed: true),
+                .toolActivity(label: AppLocalization.string("Products"), failed: true),
             ]
         )
     }

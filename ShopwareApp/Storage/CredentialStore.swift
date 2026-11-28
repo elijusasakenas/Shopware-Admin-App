@@ -48,7 +48,7 @@ final class CredentialStore {
         if emptyStatuses.contains(status) { return [] }
 
         guard status == errSecSuccess, let items = result as? [[String: Any]] else {
-            throw ShopwareAPIError.message("Could not read saved shops from Keychain.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not read saved shops from Keychain."))
         }
 
         let connections = items.compactMap { item -> ShopwareConnection? in
@@ -72,7 +72,7 @@ final class CredentialStore {
             kSecAttrAccessible as String: kSecAttrAccessibleWhenUnlockedThisDeviceOnly
         ]
         guard SecItemAdd(query as CFDictionary, nil) == errSecSuccess else {
-            throw ShopwareAPIError.message("Could not save the shop to Keychain.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not save the shop to Keychain."))
         }
     }
 
@@ -125,7 +125,7 @@ final class CredentialStore {
         let status = SecItemDelete(query as CFDictionary)
         let acceptable: [OSStatus] = [errSecSuccess, errSecItemNotFound, -25308]
         guard acceptable.contains(status) else {
-            throw ShopwareAPIError.message("Could not update saved shops in Keychain.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not update saved shops in Keychain."))
         }
     }
 

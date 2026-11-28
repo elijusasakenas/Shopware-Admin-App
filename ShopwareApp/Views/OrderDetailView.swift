@@ -34,7 +34,7 @@ struct OrderDetailView: View {
                             .font(.subheadline)
                             .foregroundStyle(Color.secondaryText)
                         HStack(alignment: .top) {
-                            Text(order.amountTotal.formatted(.currency(code: order.currencyCode)))
+                            Text(order.amountTotal.formatted(.currency(code: order.currencyCode).locale(AppLocalization.locale)))
                                 .font(.system(size: 40, weight: .semibold, design: .rounded))
                                 .foregroundStyle(Color.primaryText)
                                 .minimumScaleFactor(0.7)
@@ -216,7 +216,7 @@ struct OrderDetailView: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.primaryText)
                         Spacer()
-                        Text(item.totalPrice.formatted(.currency(code: order.currencyCode)))
+                        Text(item.totalPrice.formatted(.currency(code: order.currencyCode).locale(AppLocalization.locale)))
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Color.primaryText)
                     }
@@ -226,7 +226,7 @@ struct OrderDetailView: View {
                 HStack {
                     Text("Total incl. VAT").font(.caption).foregroundStyle(Color.secondaryText)
                     Spacer()
-                    Text(order.amountTotal.formatted(.currency(code: order.currencyCode)))
+                    Text(order.amountTotal.formatted(.currency(code: order.currencyCode).locale(AppLocalization.locale)))
                         .font(.title3.weight(.semibold))
                         .foregroundStyle(Color.primaryText)
                 }

@@ -54,7 +54,7 @@ struct ShopStatusView: View {
                     Divider().frame(height: 40)
                     statusCell("Admin API", value: adminAPILabel)
                     Divider().frame(height: 40)
-                    statusCell("Errors · 24h", value: errorCount.formatted())
+                    statusCell("Errors · 24h", value: errorCount.formatted(.number.locale(AppLocalization.locale)))
                 }
             }
         }
@@ -72,8 +72,8 @@ struct ShopStatusView: View {
 
     private var adminAPILabel: String {
         if isLoading { return "—" }
-        if version.isEmpty || version == "Unknown" { return "—" }
-        return AppLocalization.string("LIVE")
+        if version.isEmpty { return "—" }
+        return AppLocalization.string("ONLINE")
     }
 
     private var healthLabel: String {
@@ -87,8 +87,8 @@ struct ShopStatusView: View {
         if domains.contains(where: \.isHealthy) {
             return AppLocalization.string("ALL GREEN")
         }
-        if version.isEmpty || version == "Unknown" { return "—" }
-        return AppLocalization.string("LIVE")
+        if version.isEmpty { return "—" }
+        return AppLocalization.string("ONLINE")
     }
 
     private var healthAccent: Bool {
@@ -202,7 +202,7 @@ struct ShopStatusView: View {
 
     private func load() async {
         do {
-            version = (try? await settings.shopwareVersion()) ?? "Unknown"
+            version = (try? await settings.shopwareVersion()) ?? ""
             logEntries = (try? await settings.logEntries()) ?? []
             let urls = try await settings.domainURLs()
             var results: [DomainStatus] = []

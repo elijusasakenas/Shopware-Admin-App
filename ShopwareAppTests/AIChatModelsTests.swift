@@ -60,7 +60,9 @@ final class AIChatModelsTests: XCTestCase {
     }
 
     func testToolDisplayNameIsReadable() {
-        XCTAssertEqual(AIChatViewModel.displayName(forTool: "product_stock-update"), "product stock update")
+        XCTAssertEqual(AIChatViewModel.displayName(forTool: "product_stock-update"), AppLocalization.string("Products"))
+        XCTAssertEqual(AIChatViewModel.displayName(forTool: "order-search"), AppLocalization.string("Orders"))
+        XCTAssertEqual(AIChatViewModel.displayName(forTool: "something-else"), AppLocalization.string("Shop data"))
     }
 
     func testApprovalActionFormatsToolAndExactDetails() throws {

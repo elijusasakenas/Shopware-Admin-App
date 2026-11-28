@@ -117,9 +117,7 @@ final class AppAttestManager {
         session: URLSession
     ) async throws -> Headers {
         guard service.isSupported else {
-            throw ShopwareAPIError.message(
-                "Secure app verification is not available on this device. You can still use the assistant with your own AI provider key."
-            )
+            throw ShopwareAPIError.message(AppLocalization.string("Secure app verification is not available on this device. You can still use the assistant with your own AI provider key."))
         }
 
         let ready = try await ensureReadyChallenge(
@@ -209,7 +207,7 @@ final class AppAttestManager {
         }
 
         guard let keyID, challenge.keyRegistered == true, let challengeValue = challenge.challenge else {
-            throw ShopwareAPIError.message("The app could not establish a secure AI session.")
+            throw ShopwareAPIError.message(AppLocalization.string("The app could not establish a secure AI session."))
         }
 
         let ready = CachedChallenge(
@@ -237,7 +235,7 @@ final class AppAttestManager {
             session: session
         )
         guard let challengeValue = challenge.challenge else {
-            throw ShopwareAPIError.message("The AI service did not provide an app-verification challenge.")
+            throw ShopwareAPIError.message(AppLocalization.string("The AI service did not provide an app-verification challenge."))
         }
         let keyID = try await service.generateKey()
         let attestation = try await service.attestKey(
@@ -257,7 +255,7 @@ final class AppAttestManager {
             session: session
         )
         guard response.registered else {
-            throw ShopwareAPIError.message("The app could not be verified securely.")
+            throw ShopwareAPIError.message(AppLocalization.string("The app could not be verified securely."))
         }
         UserDefaults.standard.set(keyID, forKey: storedKeyID)
         return keyID
@@ -300,12 +298,12 @@ final class AppAttestManager {
             if let error = try? JSONDecoder().decode(ProxyError.self, from: data) {
                 throw ShopwareAPIError.message(error.error.message)
             }
-            throw ShopwareAPIError.message("The app-verification service returned an error (\(status)).")
+            throw ShopwareAPIError.message(AppLocalization.string("The app-verification service returned an error (\(status))."))
         }
         do {
             return try JSONDecoder().decode(ResponseBody.self, from: data)
         } catch {
-            throw ShopwareAPIError.message("The app-verification service returned an invalid response.")
+            throw ShopwareAPIError.message(AppLocalization.string("The app-verification service returned an invalid response."))
         }
     }
 }

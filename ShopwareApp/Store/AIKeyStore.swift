@@ -129,14 +129,14 @@ final class AIKeyStore: ObservableObject {
     func save(_ key: String, provider selectedProvider: AIProvider? = nil) throws {
         let trimmed = key.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else {
-            throw ShopwareAPIError.message("The API key is empty.")
+            throw ShopwareAPIError.message(AppLocalization.string("The API key is empty."))
         }
         guard let resolvedProvider = selectedProvider ?? AIProvider.detect(from: trimmed) else {
-            throw ShopwareAPIError.message("The API key provider could not be detected. Choose Anthropic, OpenAI, or Gemini manually.")
+            throw ShopwareAPIError.message(AppLocalization.string("The API key provider could not be detected. Choose Anthropic, OpenAI, or Gemini manually."))
         }
         let credential = AIProviderCredential(provider: resolvedProvider, key: trimmed)
         guard let encoded = try? JSONEncoder().encode(credential) else {
-            throw ShopwareAPIError.message("Could not prepare the API key for secure storage.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not prepare the API key for secure storage."))
         }
         let values: [String: Any] = [
             kSecValueData as String: encoded,
@@ -151,7 +151,7 @@ final class AIKeyStore: ObservableObject {
             status = updateStatus
         }
         guard status == errSecSuccess else {
-            throw ShopwareAPIError.message("Could not save the API key to Keychain.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not save the API key to Keychain."))
         }
         _ = SecItemDelete(baseQuery(account: legacyAnthropicAccount) as CFDictionary)
         hasKey = true
@@ -163,7 +163,7 @@ final class AIKeyStore: ObservableObject {
             SecItemDelete(baseQuery(account: $0) as CFDictionary)
         }
         guard statuses.allSatisfy({ $0 == errSecSuccess || $0 == errSecItemNotFound }) else {
-            throw ShopwareAPIError.message("Could not remove the API key from Keychain.")
+            throw ShopwareAPIError.message(AppLocalization.string("Could not remove the API key from Keychain."))
         }
         hasKey = false
         provider = nil
